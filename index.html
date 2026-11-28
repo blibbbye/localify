@@ -5379,7 +5379,14 @@ async function renderSongWithEffectsWav(blob,eq){
   async function exportPreset(kind,ids=[],options=null){
   let handle=null;
   try{
-    if(window.showSaveFilePicker)handle=await window.showSaveFilePicker({suggestedName:`Localify-${kind==='full'&&options?'library':kind}.localify`,types:[{description:'Localify Preset',accept:{'application/octet-stream':['.localify']}}]});
+    if(window.showSaveFilePicker){
+      try{
+        handle=await window.showSaveFilePicker({suggestedName:`Localify-${kind==='full'&&options?'library':kind}.localify`,types:[{description:'Localify Preset',accept:{'application/octet-stream':['.localify']}}]});
+      }catch(pickerError){
+        if(pickerError?.name==='AbortError')return false;
+        console.warn('Localify file picker unavailable in this context; using browser download instead.',pickerError);
+      }
+    }
     await flushSave(false);
     const manifest=await collectPresetMeta(kind,ids,options);
     if(handle){
