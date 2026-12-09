@@ -1023,7 +1023,22 @@ button.circle{
  .presetActionGrid .presetAction strong,.presetActionGrid .presetAction span:not(.presetActionIcon),
  .presetQuickGrid button>span{display:none}
 }
-</style></head>
+</style><style id="now-playing-overflow-fix">
+/* Keep long metadata inside the Now Playing sidebar instead of widening the app. */
+.nowSidebar{min-width:0;max-width:100%;overflow-x:hidden;overscroll-behavior-x:contain}
+.nowSidebarInner,.nowSidebarInner>*{min-width:0;max-width:100%}
+.nowSidebarHead,.nowSidebarSong,.nowSidebarArtist,.nowSidebarMeta,.nowSidebarMetaBox,.nowSidebarLyricsLink{min-width:0;max-width:100%}
+.nowSidebarSong{flex-wrap:wrap}
+.nowSidebarSongTitle{flex:1 1 0;min-width:0;overflow-wrap:anywhere;word-break:break-word}
+.nowSidebarArtist{overflow-wrap:anywhere;word-break:break-word}
+.nowSidebarMeta{grid-template-columns:repeat(2,minmax(0,1fr))}
+.nowSidebarMetaBox{overflow:hidden}
+.nowSidebarMetaBox span{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:break-word}
+.nowSidebarMetaBox span a{overflow-wrap:anywhere;word-break:break-word}
+.nowSidebarLyrics{width:100%;min-width:0;max-width:100%;overflow-x:hidden;overflow-wrap:anywhere;word-break:break-word}
+.nowSidebarLyricsLink span{min-width:0;max-width:100%;overflow-wrap:anywhere}
+</style>
+</head>
 <body>
 <div class="app">
   <aside>
@@ -2215,7 +2230,7 @@ button.circle{
     const items=sortCatalogItems("playlists",state.playlists,p=>p.name);
     const body=items.length?localifyPagedHtml(items,playlistCard,"playlists",catalogModeClass("playlists",mode)):empty("Make your first playlist","Create a playlist, then add tracks from the song menus or playlist page.");
     $("#content").innerHTML='<div class="sectionHead"><div><h2 class="viewTitle">Playlists</h2><div class="subtle">Ur local playlist to save songs to.</div></div><div class="sectionHeadActions">'+'<button class="primary iconOnlyCreate" id="newPlaylist" title="New playlist" aria-label="New playlist">'+uiIcon("plus")+'</button>'+viewModeToolbar("playlists",mode)+'</div></div>'+body;
-    $("#newPlaylist").onclick=()=>editPlaylist(null);$(".playlist-open").forEach(e=>{const open=()=>showPlaylist(e.dataset.id);e.addEventListener("click",open);e.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();open()}})});
+    $("#newPlaylist").onclick=()=>editPlaylist(null);$$(".playlist-open").forEach(e=>{const open=()=>showPlaylist(e.dataset.id);e.addEventListener("click",open);e.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();open()}})});
   }
   function renderFolders(){
     const folders=sortCatalogItems("folders",state.folders||[],f=>f.name);
