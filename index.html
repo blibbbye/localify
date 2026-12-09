@@ -4046,7 +4046,7 @@ function editLocalProfile(){
       return new TextDecoder("utf-8").decode(data).replace(/\0+$/,"").trim();
     }catch{return ""}
   }
-  function metadataList(v){return String(v||"").split(/[;,|]/).map(x=>x.trim()).filter(Boolean)}
+  function metadataList(v){return String(v||"").split(/[;,|\/\u0000]+/).map(x=>x.trim()).filter(Boolean)}
   function parseId3v2(bytes){
     if(bytes.length<10||bytes[0]!==73||bytes[1]!==68||bytes[2]!==51)return {};
     const version=bytes[3],flags=bytes[5],size=((bytes[6]&127)<<21)|((bytes[7]&127)<<14)|((bytes[8]&127)<<7)|(bytes[9]&127);
