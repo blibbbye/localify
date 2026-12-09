@@ -733,7 +733,8 @@ main{min-width:0;min-height:0}
     .localifyDragging{opacity:.38}
     .localifyDragOver{outline:2px solid rgba(125,211,252,.78);outline-offset:-2px;background-color:rgba(125,211,252,.08)!important}
   /* Global button centering rule removed; alignment is handled by each button class. */
-  </style>
+  .nowSidebar{min-width:0;max-width:100%;overflow-x:hidden;overscroll-behavior-x:contain}
+</style>
 <style id="exportImageStyles">.exportImagePreview{max-height:68vh;overflow:auto;border:1px solid #252e38;border-radius:16px;background:#090d11;padding:10px}.exportImagePreview img{display:block;width:100%;height:auto;border-radius:10px}#downloadExportImage{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px}</style>  <style id="localifyViewModes">
     .viewModeBar{display:flex;align-items:center;gap:4px;padding:4px;border:1px solid #252c35;border-radius:11px;background:#101419;flex:none}
         .viewModeCycleBtn{height:34px;min-width:108px;padding:0 9px;border:1px solid #2a323c;border-radius:9px;background:#11161b;color:#aab4c0;font-size:11px;font-weight:950;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;cursor:pointer;transition:.14s}
@@ -1206,7 +1207,7 @@ button.circle{
   function trackById(id){return __ensureLocalifyLookup().tracks.get(id)}
   function artistById(id){return __ensureLocalifyLookup().artists.get(id)}
   function albumById(id){return __ensureLocalifyLookup().albums.get(id)}
-  function playlistById(id){return __ensureLocalifyLookup().playlists.get(id)}
+  function playlistById(id){const map=__ensureLocalifyLookup().playlists;return map.get(id)||map.get(String(id))||[...map.values()].find(p=>String(p.id)===String(id))||null}
   let __localifyDerived=null;
   function __prepareLocalifyDerived(){
     const byAlbum=new Map(),byArtist=new Map();
@@ -2214,7 +2215,7 @@ button.circle{
     const items=sortCatalogItems("playlists",state.playlists,p=>p.name);
     const body=items.length?localifyPagedHtml(items,playlistCard,"playlists",catalogModeClass("playlists",mode)):empty("Make your first playlist","Create a playlist, then add tracks from the song menus or playlist page.");
     $("#content").innerHTML='<div class="sectionHead"><div><h2 class="viewTitle">Playlists</h2><div class="subtle">Ur local playlist to save songs to.</div></div><div class="sectionHeadActions">'+'<button class="primary iconOnlyCreate" id="newPlaylist" title="New playlist" aria-label="New playlist">'+uiIcon("plus")+'</button>'+viewModeToolbar("playlists",mode)+'</div></div>'+body;
-    $("#newPlaylist").onclick=()=>editPlaylist(null);$(".playlist-open").forEach(e=>e.onclick=()=>showPlaylist(e.dataset.id));
+    $("#newPlaylist").onclick=()=>editPlaylist(null);$(".playlist-open").forEach(e=>{const open=()=>showPlaylist(e.dataset.id);e.addEventListener("click",open);e.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();open()}})});
   }
   function renderFolders(){
     const folders=sortCatalogItems("folders",state.folders||[],f=>f.name);
@@ -2295,7 +2296,7 @@ button.circle{
       <label class="artist-select-box" title="Select artist" aria-label="Select ${esc(artistDisplayName(a))}"><input type="checkbox" data-artist-select="${esc(a.id)}" ${selected?"checked":""}></label>
     </div>`;
   }
-  function playlistCard(p){return `<div class="card playlist-open" data-id="${p.id}" style="cursor:pointer">${p.cover?`<div class="art"><img class="localifyCoverImage" src="${esc(p.cover)}" alt=""></div>`:`<div class="art"><div class="fallback">${uiIcon("playlist")}</div></div>`}<div class="cardTitle">${esc(p.name)}</div><div class="cardSub">${p.trackIds.length} songs • ${durationLabel(p.trackIds.map(trackById).filter(Boolean))}</div></div>`}
+  function playlistCard(p){const ids=Array.isArray(p.trackIds)?p.trackIds:[];return `<div class="card playlist-open" data-id="${esc(p.id)}" role="button" tabindex="0" style="cursor:pointer">${p.cover?`<div class="art"><img class="localifyCoverImage" src="${esc(p.cover)}" alt=""></div>`:`<div class="art"><div class="fallback">${uiIcon("playlist")}</div></div>`}<div class="cardTitle">${esc(p.name||"Untitled playlist")}</div><div class="cardSub">${ids.length} songs • ${durationLabel(ids.map(trackById).filter(Boolean))}</div></div>`}
 
   function trackTableScope(){
     if(state.detail?.type)return state.detail.type+":"+state.detail.id;
@@ -2403,12 +2404,12 @@ button.circle{
   }
 
   function showPlaylist(id,keepDetail=false){
-    const p=playlistById(id);if(!p)return; state.detail={type:"playlist",id};
-    const tracks=p.trackIds.map(trackById).filter(Boolean);
+    const p=playlistById(id);if(!p)return;const playlistTrackIds=Array.isArray(p.trackIds)?p.trackIds:[];p.trackIds=playlistTrackIds;state.detail={type:"playlist",id:p.id};
+    const tracks=playlistTrackIds.map(trackById).filter(Boolean);
     $("#content").innerHTML=`<div class="profileHero"><div class="profileArt">${p.cover?`<img class="localifyCoverImage" src="${esc(p.cover)}" alt="">`:fallbackArt("playlist")}</div><div><h2 class="viewTitle">${esc(p.name)}</h2><div class="subtle">${tracks.length} songs • ${durationLabel(tracks)}${tracks.length>1?" · Drag songs to reorder":""}</div><div class="entityActions"><button class="primary" id="plPlay">${uiIcon("play")} Play</button><button class="secondary iconOnlyAction" id="plAdd" title="Add songs" aria-label="Add songs">${uiIcon("plus")}</button><button class="secondary iconOnlyAction" id="plEdit" title="Edit playlist" aria-label="Edit playlist">${uiIcon("edit")}</button><button class="dangerBtn" id="plDelete">Delete playlist</button></div></div></div>${p.description?`<div class="subtle">${esc(p.description)}</div>`:""}${tracks.length?`<div class="section"><div class="tableWrap">${trackTable(tracks,false,"playlist:"+id,"title",true)}</div></div>`:empty("Playlist is empty","Add songs from your files or from a song menu.")}`;
     $("#plPlay").onclick=()=>playQueue(tracks,0);$("#plAdd").onclick=()=>pickFiles({playlistId:id});$("#plEdit").onclick=()=>editPlaylist(id);$("#plDelete").onclick=async()=>deletePlaylist(id);
     bindTrackTable();
-    bindDragOrder($("#content"),"tbody .track-row",p.trackIds.filter(trackById),async order=>{p.trackIds=order;await save(true);showPlaylist(id)});
+    bindDragOrder($("#content"),"tbody .track-row",playlistTrackIds.filter(trackById),async order=>{p.trackIds=order;await save(true);showPlaylist(p.id)});
     applyContextArtworkTheme();
   }
   function playlistCompare(a,b,k){const dir=1;const av=k==='title'?a.title:k==='artist'?artistName(a):k==='album'?albumName(a):k==='duration'?a.duration:a.addedAt||0;const bv=k==='title'?b.title:k==='artist'?artistName(b):k==='album'?albumName(b):k==='duration'?b.duration:b.addedAt||0;return typeof av==='number'&&typeof bv==='number'?(av-bv)*dir:String(av).localeCompare(String(bv),undefined,{numeric:true})*dir}
