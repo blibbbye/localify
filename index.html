@@ -4200,7 +4200,10 @@ function editLocalProfile(){
 
   function setModal(html,opts={}){
     const shade=$("#modalShade"),modal=$("#modal");
-    modal.className=`modal ${opts.large?"large":""}`;modal.innerHTML=html;shade.classList.add("show");modalDirty=false;return modal;
+    modal.className=`modal ${opts.large?"large":""}`;modal.innerHTML=html;shade.classList.add("show");modalDirty=false;
+    const closeButton=modal.querySelector("#closeModal");
+    if(closeButton){closeButton.type="button";closeButton.addEventListener("click",ev=>{ev.preventDefault();ev.stopPropagation();closeModal()},{once:true})}
+    return modal;
   }
   function closeModal(force=false){
     if(!force && modalDirty && !confirm("You have unsaved changes. Close anyway?"))return;
@@ -4253,10 +4256,6 @@ function editLocalProfile(){
     $("#coverPicker").click();
   }
   function artistOptions(selected=""){return artistList().map(a=>`<option value="${a.id}" ${a.id===selected?"selected":""}>${esc(artistDisplayName(a))}</option>`).join("")}
-  function pickerAlphabetHtml(items,kind){
-    const letters=[...new Set(items.map(x=>String(kind==="artist"?artistDisplayName(x):x.title||"").trim().charAt(0).toUpperCase()).filter(x=>/^[A-Z0-9]$/.test(x)))].sort();
-    return letters.length?`<div class="pickerAlphabet" aria-label="Jump to letter">${letters.map(letter=>`<button type="button" data-picker-letter="${letter}" title="Jump to ${letter}">${letter}</button>`).join("")}</div>`:"";
-  }
   function artistPickerHtml(id,selectedIds=[],emptyText="No artists yet"){
     const selectedOrder=[...new Set((selectedIds||[]).filter(Boolean))];
     const selected=new Set(selectedOrder),list=artistList();
@@ -4264,7 +4263,6 @@ function editLocalProfile(){
       <button type="button" class="artistSelectButton" aria-haspopup="listbox" aria-expanded="false"><span class="artistSelectSummary">${esc(selectedOrder.length?selectedOrder.map(v=>artistDisplayName(artistById(v))).join(", "):NONE_LABEL)}</span><span class="artistSelectChevron">${uiIcon("chevron")}</span></button>
       <div class="artistPickerMenu" role="listbox" aria-label="Select artists">
         <input class="pickerSearch" type="search" placeholder="Search artists…" aria-label="Search artists">
-        ${pickerAlphabetHtml(list,"artist")}
         <label class="artistChoice noneChoice"><input type="checkbox" value="__none__" ${!selectedOrder.length?"checked":""}><span class="artistChoiceOrder"></span><span class="artistChoiceName">${NONE_LABEL}</span></label>
         ${list.length?list.map(a=>{const name=artistDisplayName(a);return `<label class="artistChoice" data-picker-name="${esc(name.toLowerCase())}" data-picker-first="${esc(name.trim().charAt(0).toUpperCase())}"><input type="checkbox" value="${a.id}" ${selected.has(a.id)?"checked":""}><span class="artistChoiceOrder"></span><span class="artistChoiceName">${esc(name)}</span></label>`}).join(""):`<div class="artistPickerEmpty">${esc(emptyText)}</div>`}
         <div class="artistPickerEmpty pickerNoResults" hidden>No matching artists.</div>
@@ -4277,7 +4275,6 @@ function editLocalProfile(){
       <button type="button" class="artistSelectButton" aria-haspopup="listbox" aria-expanded="false"><span class="artistSelectSummary">${esc(selected?selected.title+" — "+(artistNamesForAlbum(selected).join(", ")||NONE_LABEL):"None")}</span><span class="artistSelectChevron">${uiIcon("chevron")}</span></button>
       <div class="artistPickerMenu" role="listbox" aria-label="Select album">
         <input class="pickerSearch" type="search" placeholder="Search albums…" aria-label="Search albums">
-        ${pickerAlphabetHtml(list,"album")}
         <button type="button" class="albumChoice" data-album-value=""> <span class="albumChoiceMark">${!selectedId?"✓":""}</span><span class="artistChoiceName">None</span></button>
         ${list.map(a=>`<button type="button" class="albumChoice" data-album-value="${a.id}" data-picker-name="${esc((a.title||"").toLowerCase())}" data-picker-first="${esc(String(a.title||"").trim().charAt(0).toUpperCase())}"><span class="albumChoiceMark">${a.id===selectedId?"✓":""}</span><span class="artistChoiceName">${esc(a.title)} <small>— ${esc(artistNamesForAlbum(a).join(", ")||NONE_LABEL)}</small></span></button>`).join("")}
         <div class="artistPickerEmpty pickerNoResults" hidden>No matching albums.</div>
@@ -4294,11 +4291,6 @@ function editLocalProfile(){
       const none=menu.querySelector(".noneChoice");if(none)none.hidden=!!q;
       const noResults=menu.querySelector(".pickerNoResults");if(noResults)noResults.hidden=visible||!q;
     });
-    menu.querySelectorAll("[data-picker-letter]").forEach(btn=>btn.addEventListener("click",()=>{
-      const letter=btn.dataset.pickerLetter;
-      const target=[...menu.querySelectorAll("[data-picker-first]")].find(row=>row.dataset.pickerFirst===letter&&!row.hidden);
-      if(target)target.scrollIntoView({block:"nearest",behavior:"smooth"});
-    }));
   }
   function getArtistPickerOrder(wrap){
     if(!wrap)return [];
@@ -4333,7 +4325,19 @@ function editLocalProfile(){
     syncArtistPickerSummary(wrap);
   }
   function bindArtistPickers(){
-    $$(".artistPickerWrap").forEach(wrap=>{
+    if(!document.documentElement.dataset.localifyPickerKeyboardBound){
+      document.documentElement.dataset.localifyPickerKeyboardBound="1";
+      document.addEventListener("keydown",ev=>{
+        const wrap=$(".artistPickerWrap.open");
+        if(!wrap||ev.ctrlKey||ev.altKey||ev.metaKey||ev.key.length!==1||!/[a-z0-9]/i.test(ev.key))return;
+        const target=ev.target;
+        if(target?.matches?.("input,textarea,select,[contenteditable=true]"))return;
+        const letter=ev.key.toUpperCase();
+        const row=[...wrap.querySelectorAll("[data-picker-first]")].find(item=>item.dataset.pickerFirst===letter&&!item.hidden);
+        if(row){row.scrollIntoView({block:"nearest",behavior:"smooth"});ev.preventDefault()}
+      });
+    }
+    $(".artistPickerWrap").forEach(wrap=>{
       const btn=wrap.querySelector(".artistSelectButton"),menu=wrap.querySelector(".artistPickerMenu");if(!btn||!menu)return;
       btn.onclick=e=>{e.preventDefault();e.stopPropagation();$$(".artistPickerWrap.open").forEach(x=>{if(x!==wrap){x.classList.remove("open");x.querySelector(".artistSelectButton")?.setAttribute("aria-expanded","false")}});const open=!wrap.classList.contains("open");wrap.classList.toggle("open",open);btn.setAttribute("aria-expanded",String(open));if(open)setTimeout(()=>wrap.scrollIntoView({block:"nearest",inline:"nearest"}),0)};
       bindPickerSearch(wrap);
@@ -4384,7 +4388,7 @@ function editLocalProfile(){
     const albumPicker=$("#songAlbumPicker"),albumButton=albumPicker?.querySelector(".artistSelectButton");
     if(albumPicker&&albumButton){
       bindPickerSearch(albumPicker);
-      albumButton.onclick=e=>{e.preventDefault();e.stopPropagation();$(".artistPickerWrap.open").forEach(x=>{if(x!==albumPicker){x.classList.remove("open");x.querySelector(".artistSelectButton")?.setAttribute("aria-expanded","false")}});const open=!albumPicker.classList.contains("open");albumPicker.classList.toggle("open",open);albumButton.setAttribute("aria-expanded",String(open));if(open){const q=albumPicker.querySelector(".pickerSearch");if(q){q.value="";q.dispatchEvent(new Event("input"));q.focus()}setTimeout(()=>albumPicker.scrollIntoView({block:"nearest"}),0)}};
+      albumButton.onclick=e=>{e.preventDefault();e.stopPropagation();$(".artistPickerWrap.open").forEach(x=>{if(x!==albumPicker){x.classList.remove("open");x.querySelector(".artistSelectButton")?.setAttribute("aria-expanded","false")}});const open=!albumPicker.classList.contains("open");albumPicker.classList.toggle("open",open);albumButton.setAttribute("aria-expanded",String(open));if(open){const q=albumPicker.querySelector(".pickerSearch");if(q){q.value="";q.dispatchEvent(new Event("input"))}setTimeout(()=>albumPicker.scrollIntoView({block:"nearest"}),0)}};
       albumPicker.querySelectorAll("[data-album-value]").forEach(option=>option.addEventListener("click",()=>{
         const value=option.dataset.albumValue||"";$("#songAlbum").value=value;albumPicker.dataset.albumId=value;
         albumPicker.querySelector(".artistSelectSummary").textContent=value?(()=>{const a=albumById(value);return a?a.title+" — "+(artistNamesForAlbum(a).join(", ")||NONE_LABEL):"None"})():"None";
