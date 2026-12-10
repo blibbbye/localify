@@ -228,7 +228,12 @@
     .artistSelectSummary{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .artistSelectChevron{display:inline-flex;align-items:center;justify-content:center;flex:none;color:#8c96a3}.artistSelectChevron .svgIcon{width:16px;height:16px}
     .artistPickerMenu{display:none;position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:300;max-height:min(280px,45vh);overflow:auto;padding:6px;background:#11161c!important;border:1px solid #3a4653;border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.65);isolation:isolate}.artistPickerWrap.open{z-index:301}
-    .artistPickerWrap.open .artistPickerMenu{display:grid;gap:2px}
+    .artistPickerWrap.open .artistPickerMenu{display:block}
+    .artistPickerMenu .pickerSearch{display:block;position:sticky;top:0;z-index:20;background:#0b1015!important;box-shadow:0 5px 8px rgba(0,0,0,.35);margin:0 0 6px}
+    .artistPickerMenu .artistChoice,.artistPickerMenu .albumChoice{position:relative;z-index:1}
+    .artistPickerMenu .artistChoice{display:flex}
+    .artistPickerMenu .albumChoice{display:flex}
+
     .artistChoice,.field .artistChoice{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:8px;color:#f5f7fa!important;background:#151a20;cursor:pointer;min-width:0;text-transform:none!important;letter-spacing:0!important}.artistChoice:hover{background:#1d242c}.artistChoice input,.field .artistChoice input{width:17px;height:17px;accent-color:var(--accent);flex:none;margin:0}.artistChoiceName,.field .artistChoiceName{display:block;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#f5f7fa!important;font-size:13px!important;font-weight:750!important;line-height:1.2;text-shadow:0 1px 8px rgba(0,0,0,.25);text-transform:none!important;letter-spacing:0!important}
     .artistPickerEmpty{padding:9px;color:#9aa3ae;font-size:12px}
     .pickerSearch{position:sticky;top:0;z-index:2;width:100%;padding:10px 11px;margin-bottom:5px;border:1px solid #303945;border-radius:9px;background:#0b1015;color:#f5f7fa;outline:none}
@@ -4288,17 +4293,6 @@ function editLocalProfile(){
       const none=menu.querySelector(".noneChoice");if(none)none.hidden=!!q;
       const noResults=menu.querySelector(".pickerNoResults");if(noResults)noResults.hidden=visible||!q;
     });
-    // Letter navigation is keyboard-only: press a letter while the picker is open.
-    if(!wrap.dataset.letterKeysBound){
-      wrap.dataset.letterKeysBound="1";
-      wrap.addEventListener("keydown",e=>{
-        if(e.key.length!==1||!/[a-z0-9]/i.test(e.key)||e.ctrlKey||e.metaKey||e.altKey)return;
-        if(e.target.matches("input,textarea,select,[contenteditable=true]"))return;
-        const letter=e.key.toUpperCase();
-        const target=[...menu.querySelectorAll("[data-picker-first]")].find(row=>row.dataset.pickerFirst===letter&&!row.hidden);
-        if(target){e.preventDefault();target.scrollIntoView({block:"nearest",behavior:"smooth"})}
-      });
-    }
   }
   function getArtistPickerOrder(wrap){
     if(!wrap)return [];
