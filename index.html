@@ -4333,7 +4333,7 @@ function editLocalProfile(){
     syncArtistPickerSummary(wrap);
   }
   function bindArtistPickers(){
-    $(".artistPickerWrap").forEach(wrap=>{
+    $$(".artistPickerWrap").forEach(wrap=>{
       const btn=wrap.querySelector(".artistSelectButton"),menu=wrap.querySelector(".artistPickerMenu");if(!btn||!menu)return;
       btn.onclick=e=>{e.preventDefault();e.stopPropagation();$$(".artistPickerWrap.open").forEach(x=>{if(x!==wrap){x.classList.remove("open");x.querySelector(".artistSelectButton")?.setAttribute("aria-expanded","false")}});const open=!wrap.classList.contains("open");wrap.classList.toggle("open",open);btn.setAttribute("aria-expanded",String(open));if(open)setTimeout(()=>wrap.scrollIntoView({block:"nearest",inline:"nearest"}),0)};
       bindPickerSearch(wrap);
@@ -4384,7 +4384,7 @@ function editLocalProfile(){
     const albumPicker=$("#songAlbumPicker"),albumButton=albumPicker?.querySelector(".artistSelectButton");
     if(albumPicker&&albumButton){
       bindPickerSearch(albumPicker);
-      albumButton.onclick=e=>{e.preventDefault();e.stopPropagation();$(".artistPickerWrap.open").forEach(x=>{if(x!==albumPicker){x.classList.remove("open");x.querySelector(".artistSelectButton")?.setAttribute("aria-expanded","false")}});const open=!albumPicker.classList.contains("open");albumPicker.classList.toggle("open",open);albumButton.setAttribute("aria-expanded",String(open));if(open){const q=albumPicker.querySelector(".pickerSearch");if(q){q.value="";q.dispatchEvent(new Event("input"))}setTimeout(()=>albumPicker.scrollIntoView({block:"nearest"}),0)}};
+      albumButton.onclick=e=>{e.preventDefault();e.stopPropagation();$$(".artistPickerWrap.open").forEach(x=>{if(x!==albumPicker){x.classList.remove("open");x.querySelector(".artistSelectButton")?.setAttribute("aria-expanded","false")}});const open=!albumPicker.classList.contains("open");albumPicker.classList.toggle("open",open);albumButton.setAttribute("aria-expanded",String(open));if(open){const q=albumPicker.querySelector(".pickerSearch");if(q){q.value="";q.dispatchEvent(new Event("input"))}setTimeout(()=>albumPicker.scrollIntoView({block:"nearest"}),0)}};
       albumPicker.querySelectorAll("[data-album-value]").forEach(option=>option.addEventListener("click",()=>{
         const value=option.dataset.albumValue||"";$("#songAlbum").value=value;albumPicker.dataset.albumId=value;
         albumPicker.querySelector(".artistSelectSummary").textContent=value?(()=>{const a=albumById(value);return a?a.title+" — "+(artistNamesForAlbum(a).join(", ")||NONE_LABEL):"None"})():"None";
