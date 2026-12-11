@@ -2189,7 +2189,7 @@ button.circle{
     const mode=normalizeViewMode(state.viewModes?.albums||"large");
     const items=albumList();
     const body=items.length?'<div class="'+catalogModeClass("albums",mode)+'">'+items.map(albumCard).join("")+'</div>':empty("No albums yet","Create your first album, then add the songs to it.");
-    $("#content").innerHTML='<div class="sectionHead"><div><h2 class="viewTitle">Albums</h2><div class="subtle">Create an album first, then add songs. New songs inherit its artist, artwork and credits by default. <span class="albumCountDescription">'+state.albums.length+' albums</span></div></div><div class="sectionHeadActions"><button class="secondary iconOnlyAction" id="albumsTrash" title="Album cleanup options" aria-label="Album cleanup options">'+uiIcon("trash")+'</button><button class="primary iconOnlyCreate" id="newAlbum" title="Create album" aria-label="Create album">'+uiIcon("plus")+'</button>'+viewModeToolbar("albums",mode)+'</div></div>'+body;
+    $("#content").innerHTML='<div class="sectionHead"><div><h2 class="viewTitle">Albums</h2><div class="subtle"><span class="albumCountDescription">'+state.albums.length+' albums</span></div></div><div class="sectionHeadActions"><button class="secondary iconOnlyAction" id="albumsTrash" title="Album cleanup options" aria-label="Album cleanup options">'+uiIcon("trash")+'</button><button class="primary iconOnlyCreate" id="newAlbum" title="Create album" aria-label="Create album">'+uiIcon("plus")+'</button>'+viewModeToolbar("albums",mode)+'</div></div>'+body;
     $(".sectionHeadActions")?.insertAdjacentHTML("afterbegin",catalogSortButton("albums"));    $("#newAlbum").onclick=()=>editAlbum(null);
     $("#albumsTrash").onclick=()=>openCatalogCleanup("albums");
     bindAlbumCards();
