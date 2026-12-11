@@ -2198,7 +2198,7 @@ button.circle{
     const mode=normalizeViewMode(state.viewModes?.artists||"large");
     const items=artistList();
     const body=items.length?'<div class="'+catalogModeClass("artists",mode)+'">'+items.map(artistCard).join("")+'</div>':empty("No artists","Create an artist or import music to build your artist index.");
-    $("#content").innerHTML='<div class="sectionHead"><div><h2 class="viewTitle">Artists</h2><div class="subtle">Idk what to say here, Hi.</div></div><div class="sectionHeadActions"><button class="secondary iconOnlyAction" id="artistsTrash" title="Artist cleanup options" aria-label="Artist cleanup options">'+uiIcon("trash")+'</button><button class="primary iconOnlyCreate" id="newArtist" title="Create artist" aria-label="Create artist">'+uiIcon("plus")+'</button>'+viewModeToolbar("artists",mode)+'</div></div>'+body;
+    $("#content").innerHTML='<div class="sectionHead"><div><h2 class="viewTitle">Artists</h2><div class="subtle">U have maybe 8 artists idk</div></div><div class="sectionHeadActions"><button class="secondary iconOnlyAction" id="artistsTrash" title="Artist cleanup options" aria-label="Artist cleanup options">'+uiIcon("trash")+'</button><button class="primary iconOnlyCreate" id="newArtist" title="Create artist" aria-label="Create artist">'+uiIcon("plus")+'</button>'+viewModeToolbar("artists",mode)+'</div></div>'+body;
     $(".sectionHeadActions")?.insertAdjacentHTML("afterbegin",catalogSortButton("artists"));    $("#newArtist").onclick=()=>editArtist(null);
     $("#artistsTrash").onclick=()=>openCatalogCleanup("artists");
     // Use the all-elements selector here. $() returns only one element.
@@ -4498,7 +4498,7 @@ function editLocalProfile(){
       return;
     }
     const albums=albumList(),emptyAlbums=albums.filter(a=>(__localifyCatalog().byAlbum.get(a.id)||[]).length===0);
-    setModal('<div class="modalHead"><div><h2>Manage albums</h2><div class="help">same here (read artists delete things)</div></div><button class="circle iconOnly" id="closeCatalogCleanup">'+uiIcon("close")+'</button></div><div class="catalogCleanupGroup"><h3>Delete albums</h3><div class="catalogCleanupActions"><button class="secondary small" id="deleteEmptyAlbums">Without songs ('+emptyAlbums.length+')</button><button class="dangerBtn small" id="deleteAllAlbums">All albums ('+albums.length+')</button></div></div>',{large:true});
+    setModal('<div class="modalHead"><div><h2>Manage albums</h2><div class="help">hello again</div></div><button class="circle iconOnly" id="closeCatalogCleanup">'+uiIcon("close")+'</button></div><div class="catalogCleanupGroup"><h3>Delete albums</h3><div class="catalogCleanupActions"><button class="secondary small" id="deleteEmptyAlbums">Without songs ('+emptyAlbums.length+')</button><button class="dangerBtn small" id="deleteAllAlbums">All albums ('+albums.length+')</button></div></div>',{large:true});
     $("#closeCatalogCleanup").onclick=()=>closeModal(true);
     $("#deleteEmptyAlbums").onclick=()=>cleanupAlbums(emptyAlbums.map(a=>a.id),"albums without songs");
     $("#deleteAllAlbums").onclick=()=>cleanupAlbums(albums.map(a=>a.id),"albums");
