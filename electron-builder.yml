@@ -1,0 +1,19 @@
+appId: com.blibbbye.localify
+productName: Localify Desktop
+directories:
+  output: dist
+files:
+  - index.html
+  - desktop/**/*
+  - package.json
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+portable:
+  artifactName: Localify-Desktop-Portable-${version}.${ext}
