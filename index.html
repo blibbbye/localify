@@ -229,17 +229,8 @@
     .artistSelectChevron{display:inline-flex;align-items:center;justify-content:center;flex:none;color:#8c96a3}.artistSelectChevron .svgIcon{width:16px;height:16px}
     .artistPickerMenu{display:none;position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:300;max-height:min(280px,45vh);overflow:auto;padding:6px;background:#11161c!important;border:1px solid #3a4653;border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.65);isolation:isolate}.artistPickerWrap.open{z-index:301}
     .artistPickerWrap.open .artistPickerMenu{display:grid;gap:2px}
-
     .artistChoice,.field .artistChoice{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:8px;color:#f5f7fa!important;background:#151a20;cursor:pointer;min-width:0;text-transform:none!important;letter-spacing:0!important}.artistChoice:hover{background:#1d242c}.artistChoice input,.field .artistChoice input{width:17px;height:17px;accent-color:var(--accent);flex:none;margin:0}.artistChoiceName,.field .artistChoiceName{display:block;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#f5f7fa!important;font-size:13px!important;font-weight:750!important;line-height:1.2;text-shadow:0 1px 8px rgba(0,0,0,.25);text-transform:none!important;letter-spacing:0!important}
     .artistPickerEmpty{padding:9px;color:#9aa3ae;font-size:12px}
-    .pickerSearch{position:sticky;top:0;z-index:2;width:100%;padding:10px 11px;margin-bottom:5px;border:1px solid #303945;border-radius:9px;background:#0b1015;color:#f5f7fa;outline:none}
-    .pickerSearch:focus{border-color:#647789;box-shadow:0 0 0 2px rgba(125,211,252,.08)}
-    .albumChoice{display:flex;align-items:center;gap:9px;width:100%;padding:9px 10px;border-radius:8px;background:#151a20;color:#f5f7fa;text-align:left;min-width:0}
-    .albumChoice:hover{background:#1d242c}
-    .albumChoiceMark{width:17px;flex:none;color:#bfe7fa;font-weight:1000}
-    .albumChoice .artistChoiceName small{color:#8793a0;font-size:10px;font-weight:600}
-    .albumPickerWrap .artistPickerMenu{max-height:min(340px,55vh)}
-    .artistPickerMenu [hidden]{display:none!important}
     @media (max-width:700px){.profileHero{grid-template-columns:110px 1fr}.profileArt{width:110px;height:110px}.collectionArt{width:110px;height:110px;font-size:48px}.creditsGrid{grid-template-columns:1fr}}
     table{width:100%;border-collapse:collapse}
     thead th{text-align:left;color:#707987;text-transform:uppercase;font-size:10px;letter-spacing:.09em;padding:12px 14px;border-bottom:1px solid #1e232a}
@@ -742,9 +733,8 @@ main{min-width:0;min-height:0}
     .localifyDragging{opacity:.38}
     .localifyDragOver{outline:2px solid rgba(125,211,252,.78);outline-offset:-2px;background-color:rgba(125,211,252,.08)!important}
   /* Global button centering rule removed; alignment is handled by each button class. */
-  .nowSidebar{min-width:0;max-width:100%;overflow-x:hidden;overscroll-behavior-x:contain}
-</style>
-<style id="exportImageStyles">.exportImagePreview{max-height:68vh;overflow:auto;border:1px solid #252e38;border-radius:16px;background:#090d11;padding:10px}.exportImagePreview img{display:block;width:100%;height:auto;border-radius:10px}#downloadExportImage{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px}</style>  <style id="localifyViewModes">
+  </style>
+<style id="exportImageStyles">.exportImagePreview{max-height:68vh;overflow:auto;border:1px solid #252e38;border-radius:16px;background:#090d11;padding:10px}.exportImagePreview img{display:block;width:100%;height:auto;border-radius:10px}#downloadExportImage{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px}</style>  <style id="localifyCatalogMenus">.viewModeBar,.catalogSortWrap{position:relative;display:inline-flex;align-items:center}.viewModeCycleBtn{width:36px;min-width:36px;height:36px;padding:0;border-radius:10px}.viewModeCycleLabel,.viewModeCycleChevron{display:none!important}.viewModeCycleIcon{font-size:17px}.catalogMenuTrigger{width:36px;height:36px;display:inline-grid;place-items:center;border:1px solid #2a323c;border-radius:10px;background:#11161b;color:#cbd5df;cursor:pointer}.catalogPopup{display:none;position:absolute;right:0;top:calc(100% + 7px);z-index:500;min-width:176px;padding:6px;border:1px solid #343e49;border-radius:12px;background:#151b22;box-shadow:0 16px 38px rgba(0,0,0,.5)}.catalogPopup.open{display:grid;gap:3px}.catalogPopup button{display:flex;justify-content:space-between;gap:12px;width:100%;padding:9px 10px;border:0;border-radius:8px;background:transparent;color:#dce3eb;text-align:left;font-size:12px;font-weight:750;cursor:pointer}.catalogPopup button:hover,.catalogPopup button.active{background:#28323e;color:#fff}.catalogPopup .menuCheck{color:var(--accent);font-weight:1000}.sectionHeadActions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}</style><style id="localifyViewModes">
     .viewModeBar{display:flex;align-items:center;gap:4px;padding:4px;border:1px solid #252c35;border-radius:11px;background:#101419;flex:none}
         .viewModeCycleBtn{height:34px;min-width:108px;padding:0 9px;border:1px solid #2a323c;border-radius:9px;background:#11161b;color:#aab4c0;font-size:11px;font-weight:950;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;cursor:pointer;transition:.14s}
     .viewModeCycleBtn:hover{background:#181e25;color:#fff;border-color:#404a57}
@@ -1047,7 +1037,14 @@ button.circle{
 .nowSidebarLyrics{width:100%;min-width:0;max-width:100%;overflow-x:hidden;overflow-wrap:anywhere;word-break:break-word}
 .nowSidebarLyricsLink span{min-width:0;max-width:100%;overflow-wrap:anywhere}
 </style>
-</head>
+<style id="localifyCatalogMenuOverrides">.viewModeBar .viewModeCycleBtn{width:36px!important;min-width:36px!important;height:36px!important;padding:0!important}.viewModeBar .viewModeCycleLabel,.viewModeBar .viewModeCycleChevron{display:none!important}.viewModeBar .viewModeCycleIcon{font-size:17px!important}</style><style id="localifyCatalogMenuPolish">.sectionHeadActions .catalogMenuTrigger,.sectionHeadActions .viewModeMenuTrigger{appearance:none;-webkit-appearance:none;display:inline-grid;place-items:center;box-sizing:border-box;width:38px;min-width:38px;height:38px;padding:0;margin:0;border:1px solid #29313b;border-radius:11px;background:transparent;color:#aeb8c5;box-shadow:none;cursor:pointer}.sectionHeadActions .catalogMenuTrigger:hover,.sectionHeadActions .viewModeMenuTrigger:hover,.sectionHeadActions .catalogMenuTrigger[aria-expanded="true"],.sectionHeadActions .viewModeMenuTrigger[aria-expanded="true"]{background:#1b222b;border-color:#46515f;color:#f1f5f9}.sectionHeadActions .catalogMenuTrigger .svgIcon,.sectionHeadActions .viewModeMenuTrigger .svgIcon{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.viewModeBar,.catalogSortWrap{display:inline-flex;position:relative;align-items:center}.sectionHeadActions .catalogSortWrap{order:1}.sectionHeadActions .viewModeBar{order:2}.sectionHeadActions #albumsTrash,.sectionHeadActions #artistsTrash{order:3}.sectionHeadActions #newAlbum,.sectionHeadActions #newArtist{order:4}.sectionHeadActions #newPlaylist,.sectionHeadActions #newFolder{order:3}.sectionHead .albumCountDescription{display:inline;color:#87919e;font-size:12px;font-weight:650;margin-left:7px;white-space:nowrap}.sectionHeadActions .albumCount{display:none!important}</style><style id="localifyLayoutButtonOutlineFix">.sectionHeadActions .viewModeBar .viewModeMenuTrigger{border:1px solid #29313b!important;outline:0!important;box-shadow:none!important;background:transparent!important;border-radius:11px!important}.sectionHeadActions .viewModeBar .viewModeMenuTrigger:focus,.sectionHeadActions .viewModeBar .viewModeMenuTrigger:focus-visible{outline:0!important;box-shadow:none!important}.sectionHeadActions .viewModeBar .viewModeMenuTrigger:hover,.sectionHeadActions .viewModeBar .viewModeMenuTrigger[aria-expanded="true"]{background:#1b222b!important;border-color:#46515f!important}</style><style id="localifyRemoveOldLayoutWrapper">.sectionHeadActions .viewModeBar{display:inline-flex!important;align-items:center!important;gap:0!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;outline:0!important}.sectionHeadActions .viewModeBar::before,.sectionHeadActions .viewModeBar::after{display:none!important;content:none!important}</style><style id="localifyBulkAddArtistsSelect">.bulkArtistControls{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:8px}.bulkArtistControls>.artistPickerWrap{width:min(270px,58%);min-width:190px;flex:0 1 270px}.bulkArtistControls .bulkFieldToggle{margin:0;flex:0 0 auto}.bulkArtistControls .artistSelectButton{width:100%}@media(max-width:520px){.bulkArtistControls{align-items:stretch}.bulkArtistControls>.artistPickerWrap{width:100%;max-width:none;flex-basis:100%}}</style><style id="preservedPickerSearch">    .pickerSearch{position:sticky;top:0;z-index:2;width:100%;padding:10px 11px;margin-bottom:5px;border:1px solid #303945;border-radius:9px;background:#0b1015;color:#f5f7fa;outline:none}
+    .pickerSearch:focus{border-color:#647789;box-shadow:0 0 0 2px rgba(125,211,252,.08)}
+    .albumChoice{display:flex;align-items:center;gap:9px;width:100%;padding:9px 10px;border-radius:8px;background:#151a20;color:#f5f7fa;text-align:left;min-width:0}
+    .albumChoice:hover{background:#1d242c}
+    .albumChoiceMark{width:17px;flex:none;color:#bfe7fa;font-weight:1000}
+    .albumChoice .artistChoiceName small{color:#8793a0;font-size:10px;font-weight:600}
+    .albumPickerWrap .artistPickerMenu{max-height:min(340px,55vh)}
+    .artistPickerMenu [hidden]{display:none!important}</style></head>
 <body>
 <div class="app">
   <aside>
@@ -1319,7 +1316,8 @@ button.circle{
       discord:'<circle cx="12" cy="12" r="8"/><path d="M8.5 10.5c1.8 1.3 5.2 1.3 7 0"/><circle cx="9" cy="12" r=".7" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r=".7" fill="currentColor" stroke="none"/>',
       external:'<path d="M14 5h5v5M19 5l-8 8"/><path d="M19 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>',
       warning:'<path d="m12 4 9 16H3z"/><path d="M12 9v4M12 17h.01"/>',
-      chevron:'<path d="m7 9 5 5 5-5"/>'
+      chevron:'<path d="m7 9 5 5 5-5"/>',
+      layout:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.2"/>'
     };
     return `<svg class="svgIcon" viewBox="0 0 24 24" aria-hidden="true"${label?` data-icon-label="${esc(label)}"`:''}>${paths[name]||paths.music}</svg>`;
   }
@@ -2013,42 +2011,36 @@ button.circle{
   const LOCALIFY_VIEW_MODES={large:"Large",medium:"Medium",small:"Small",list:"List",none:"No icons"};
   function normalizeViewMode(mode){return Object.prototype.hasOwnProperty.call(LOCALIFY_VIEW_MODES,mode)?mode:"large"}
   function catalogModeClass(kind,mode){return "catalogGrid catalog-"+kind+" mode-"+normalizeViewMode(mode)}
-  function viewModeToolbar(kind,mode){
-    const m=normalizeViewMode(mode);
-    const order=["large","medium","small","list","none"];
-    const next=order[(order.indexOf(m)+1)%order.length];
-    const icons={large:"▦",medium:"▦",small:"▪▪",list:"☰",none:"—"};
-    const label=LOCALIFY_VIEW_MODES[m],nextLabel=LOCALIFY_VIEW_MODES[next];
-    return '<div class="viewModeBar" role="toolbar" aria-label="View layout"><button type="button" class="viewModeCycleBtn" data-localify-cycle-viewmode="'+esc(kind)+'" title="Switch to '+esc(nextLabel)+' view" aria-label="Switch to '+esc(nextLabel)+' view"><span class="viewModeCycleIcon">'+icons[m]+'</span><span class="viewModeCycleLabel">'+esc(label)+'</span><span class="viewModeCycleChevron">›</span></button></div>'
-  }
+  function viewModeToolbar(kind,mode){const m=normalizeViewMode(mode),labels={large:"Big",medium:"Medium",small:"Small",list:"List",none:"No icons"},icons={large:"▦",medium:"▤",small:"▪",list:"☰",none:"—"};return '<div class="viewModeBar"><button type="button" class="catalogMenuTrigger viewModeMenuTrigger" data-localify-open-viewmode="'+esc(kind)+'" title="Layout" aria-label="Choose layout" aria-expanded="false">'+uiIcon("layout")+'</button><div class="catalogPopup" data-viewmode-menu="'+esc(kind)+'" role="menu">'+Object.keys(labels).map(key=>'<button type="button" role="menuitemradio" aria-checked="'+(m===key)+'" data-localify-set-viewmode="'+esc(kind)+'" data-mode="'+key+'" class="'+(m===key?'active':'')+'"><span>'+labels[key]+'</span><span class="menuCheck">'+(m===key?'✓':'')+'</span></button>').join("")+'</div></div>'}
   function setLocalifyViewMode(kind,mode){state.viewModes=state.viewModes||{};state.viewModes[kind]=normalizeViewMode(mode);autoSave();renderCurrentViewWithoutScroll()}
-  document.addEventListener("click",e=>{const b=e.target.closest?.("[data-localify-cycle-viewmode]");if(!b)return;const kind=b.getAttribute("data-localify-cycle-viewmode"),order=["large","medium","small","list","none"],m=normalizeViewMode(state.viewModes?.[kind]||"large"),next=order[(order.indexOf(m)+1)%order.length];setLocalifyViewMode(kind,next)});
+  document.addEventListener("click",e=>{
+    const trigger=e.target.closest?.("[data-localify-open-viewmode],[data-catalog-sort-open]");
+    if(trigger){
+      const kind=trigger.dataset.localifyOpenViewmode||trigger.dataset.catalogSortOpen;
+      const menu=document.querySelector(trigger.dataset.localifyOpenViewmode?'[data-viewmode-menu="'+kind+'"]':'[data-catalog-sort-menu="'+kind+'"]');
+      const open=!menu?.classList.contains("open");
+      $$(".catalogPopup.open").forEach(m=>m.classList.remove("open"));
+      $$("[data-localify-open-viewmode],[data-catalog-sort-open]").forEach(x=>x.setAttribute("aria-expanded","false"));
+      if(menu&&open){menu.classList.add("open");trigger.setAttribute("aria-expanded","true")}
+      return;
+    }
+    const view=e.target.closest?.("[data-localify-set-viewmode]");
+    if(view){setLocalifyViewMode(view.dataset.localifySetViewmode,view.dataset.mode);return}
+    const sort=e.target.closest?.("[data-catalog-sort-set]");
+    if(sort){cycleCatalogSort(sort.dataset.catalogSortSet,sort.dataset.sort);return}
+    if(!e.target.closest?.(".viewModeBar,.catalogSortWrap")){
+      $$(".catalogPopup.open").forEach(m=>m.classList.remove("open"));
+      $$("[data-localify-open-viewmode],[data-catalog-sort-open]").forEach(x=>x.setAttribute("aria-expanded","false"));
+    }
+  });
 
-  function getCatalogSort(kind){
-    state.catalogSorts=Object.assign({albums:"asc",artists:"asc",playlists:"asc",folders:"asc",songs:"asc"},state.catalogSorts||{});
-    return state.catalogSorts[kind]==="desc"?"desc":"asc";
-  }
-  function sortCatalogItems(kind,items,labelGetter){
-    const dir=getCatalogSort(kind)==="desc"?-1:1;
-    return [...(items||[])].sort((a,b)=>{
-      const av=String(labelGetter(a)||"").trim(),bv=String(labelGetter(b)||"").trim();
-      return av.localeCompare(bv,undefined,{numeric:true,sensitivity:"base"})*dir;
-    });
-  }
-  function catalogSortButton(kind){
-    const dir=getCatalogSort(kind),down=dir==="desc";
-    return '<button type="button" class="catalogSortBtn '+(down?"active":"")+'" data-catalog-sort="'+esc(kind)+'" title="'+esc(down?"Sort A–Z":"Sort Z–A")+'" aria-label="'+esc(down?"Sort A–Z":"Sort Z–A")+'"><span class="sortArrow">'+(down?"↓":"↑")+'</span><span>'+(down?"Z–A":"A–Z")+'</span></button>';
-  }
-  function cycleCatalogSort(kind){
-    state.catalogSorts=state.catalogSorts||{};
-    const next=getCatalogSort(kind)==="asc"?"desc":"asc";
-    state.catalogSorts[kind]=next;
-    if(kind==="songs"){state.trackSorts=state.trackSorts||{};state.trackSorts.library={key:"title",dir:next};}
-    autoSave();
-    renderCurrentViewWithoutScroll();
-  }
-  document.addEventListener("click",e=>{const b=e.target.closest?.("[data-catalog-sort]");if(!b)return;cycleCatalogSort(b.getAttribute("data-catalog-sort"))});
-
+  const CATALOG_SORT_OPTIONS=[["az","A–Z"],["za","Z–A"],["songsDesc","Most songs"],["songsAsc","Least songs"],["playedDesc","Most listened"],["playedAsc","Least listened"]];
+  function getCatalogSort(kind){state.catalogSorts=Object.assign({albums:"az",artists:"az",playlists:"az",folders:"az"},state.catalogSorts||{});const v=state.catalogSorts[kind];return v==="asc"?"az":v==="desc"?"za":CATALOG_SORT_OPTIONS.some(x=>x[0]===v)?v:"az"}
+  function catalogItemSongCount(kind,item){if(kind==="artists")return state.tracks.filter(t=>artistIdsForTrack(t).includes(item.id)).length;if(kind==="albums")return state.tracks.filter(t=>t.albumId===item.id||(!t.albumId&&String(t.album||"").toLocaleLowerCase()===String(item.title||"").toLocaleLowerCase())).length;if(kind==="playlists")return (item.trackIds||[]).length;if(kind==="folders")return folderItems(item).filter(x=>x.type==="song").length;return 0}
+  function catalogItemPlayCount(kind,item){const plays=state.analytics?.plays||{};let ids=[];if(kind==="artists")ids=state.tracks.filter(t=>artistIdsForTrack(t).includes(item.id)).map(t=>t.id);else if(kind==="albums")ids=state.tracks.filter(t=>t.albumId===item.id||(!t.albumId&&String(t.album||"").toLocaleLowerCase()===String(item.title||"").toLocaleLowerCase())).map(t=>t.id);else if(kind==="playlists")ids=item.trackIds||[];else if(kind==="folders")ids=folderItems(item).filter(x=>x.type==="song").map(x=>x.id);return ids.reduce((n,id)=>n+(Number(plays[id])||0),0)}
+  function sortCatalogItems(kind,items,labelGetter){const mode=getCatalogSort(kind);return [...(items||[])].sort((a,b)=>{if(mode==="az"||mode==="za")return String(labelGetter(a)||"").trim().localeCompare(String(labelGetter(b)||"").trim(),undefined,{numeric:true,sensitivity:"base"})*(mode==="za"?-1:1);const metric=mode.startsWith("songs")?catalogItemSongCount:catalogItemPlayCount,dir=mode.endsWith("Desc")?-1:1,diff=metric(kind,a)-metric(kind,b);return diff===0?String(labelGetter(a)||"").localeCompare(String(labelGetter(b)||""),undefined,{numeric:true,sensitivity:"base"}):diff*dir})}
+  function catalogSortButton(kind){const current=getCatalogSort(kind);return '<div class="catalogSortWrap"><button type="button" class="catalogMenuTrigger" data-catalog-sort-open="'+esc(kind)+'" title="Sort" aria-label="Sort" aria-expanded="false"><svg class="svgIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/><path d="m17 4 3 3-3 3"/></svg></button><div class="catalogPopup" data-catalog-sort-menu="'+esc(kind)+'" role="menu">'+CATALOG_SORT_OPTIONS.map(([value,name])=>'<button type="button" role="menuitemradio" aria-checked="'+(current===value)+'" data-catalog-sort-set="'+esc(kind)+'" data-sort="'+value+'" class="'+(current===value?'active':'')+'"><span>'+name+'</span><span class="menuCheck">'+(current===value?'✓':'')+'</span></button>').join("")+'</div></div>'}
+  function cycleCatalogSort(kind,mode){state.catalogSorts=state.catalogSorts||{};state.catalogSorts[kind]=mode||"az";autoSave();renderCurrentViewWithoutScroll()}
   function folderById(id){return (state.folders||[]).find(f=>f.id===id)||null}
   function folderItemKey(type,id){return type+":"+id}
   function folderItems(folder){return (folder?.items||[]).filter(x=>x&&x.type&&x.id).filter(x=>x.type==="song"?!!trackById(x.id):x.type==="album"?!!albumById(x.id):x.type==="artist"?!!artistById(x.id):x.type==="playlist"?!!playlistById(x.id):false)}
@@ -2197,8 +2189,8 @@ button.circle{
     const mode=normalizeViewMode(state.viewModes?.albums||"large");
     const items=albumList();
     const body=items.length?'<div class="'+catalogModeClass("albums",mode)+'">'+items.map(albumCard).join("")+'</div>':empty("No albums yet","Create your first album, then add the songs to it.");
-    $("#content").innerHTML='<div class="sectionHead"><div><h2 class="viewTitle">Albums</h2><div class="subtle">Create an album first, then add songs. New songs inherit its artist, artwork and credits by default.</div></div><div class="sectionHeadActions"><span class="albumCount" title="Albums in your library">'+state.albums.length+'</span><button class="secondary iconOnlyAction" id="albumsTrash" title="Album cleanup options" aria-label="Album cleanup options">'+uiIcon("trash")+'</button><button class="primary iconOnlyCreate" id="newAlbum" title="Create album" aria-label="Create album">'+uiIcon("plus")+'</button>'+viewModeToolbar("albums",mode)+'</div></div>'+body;
-    $("#newAlbum").onclick=()=>editAlbum(null);
+    $("#content").innerHTML='<div class="sectionHead"><div><h2 class="viewTitle">Albums</h2><div class="subtle">Create an album first, then add songs. New songs inherit its artist, artwork and credits by default. <span class="albumCountDescription">'+state.albums.length+' albums</span></div></div><div class="sectionHeadActions"><button class="secondary iconOnlyAction" id="albumsTrash" title="Album cleanup options" aria-label="Album cleanup options">'+uiIcon("trash")+'</button><button class="primary iconOnlyCreate" id="newAlbum" title="Create album" aria-label="Create album">'+uiIcon("plus")+'</button>'+viewModeToolbar("albums",mode)+'</div></div>'+body;
+    $(".sectionHeadActions")?.insertAdjacentHTML("afterbegin",catalogSortButton("albums"));    $("#newAlbum").onclick=()=>editAlbum(null);
     $("#albumsTrash").onclick=()=>openCatalogCleanup("albums");
     bindAlbumCards();
   }
@@ -2207,7 +2199,7 @@ button.circle{
     const items=artistList();
     const body=items.length?'<div class="'+catalogModeClass("artists",mode)+'">'+items.map(artistCard).join("")+'</div>':empty("No artists","Create an artist or import music to build your artist index.");
     $("#content").innerHTML='<div class="sectionHead"><div><h2 class="viewTitle">Artists</h2><div class="subtle">Idk what to say here, Hi.</div></div><div class="sectionHeadActions"><button class="secondary iconOnlyAction" id="artistsTrash" title="Artist cleanup options" aria-label="Artist cleanup options">'+uiIcon("trash")+'</button><button class="primary iconOnlyCreate" id="newArtist" title="Create artist" aria-label="Create artist">'+uiIcon("plus")+'</button>'+viewModeToolbar("artists",mode)+'</div></div>'+body;
-    $("#newArtist").onclick=()=>editArtist(null);
+    $(".sectionHeadActions")?.insertAdjacentHTML("afterbegin",catalogSortButton("artists"));    $("#newArtist").onclick=()=>editArtist(null);
     $("#artistsTrash").onclick=()=>openCatalogCleanup("artists");
     // Use the all-elements selector here. $() returns only one element.
     $$(".artist-open").forEach(card=>card.addEventListener("click",ev=>{
@@ -2239,18 +2231,14 @@ button.circle{
     const items=sortCatalogItems("playlists",state.playlists,p=>p.name);
     const body=items.length?localifyPagedHtml(items,playlistCard,"playlists",catalogModeClass("playlists",mode)):empty("Make your first playlist","Create a playlist, then add tracks from the song menus or playlist page.");
     $("#content").innerHTML='<div class="sectionHead"><div><h2 class="viewTitle">Playlists</h2><div class="subtle">Ur local playlist to save songs to.</div></div><div class="sectionHeadActions">'+'<button class="primary iconOnlyCreate" id="newPlaylist" title="New playlist" aria-label="New playlist">'+uiIcon("plus")+'</button>'+viewModeToolbar("playlists",mode)+'</div></div>'+body;
-    $("#newPlaylist").onclick=()=>editPlaylist(null);$$(".playlist-open").forEach(e=>{const open=()=>showPlaylist(e.dataset.id);e.addEventListener("click",open);e.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();open()}})});
+    $(".sectionHeadActions")?.insertAdjacentHTML("afterbegin",catalogSortButton("playlists"));    $("#newPlaylist").onclick=()=>editPlaylist(null);$$(".playlist-open").forEach(e=>{const open=()=>showPlaylist(e.dataset.id);e.addEventListener("click",open);e.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();open()}})});
   }
   function renderFolders(){
-    const folders=sortCatalogItems("folders",state.folders||[],f=>f.name);
-    const mode=normalizeViewMode(state.viewModes?.folders||"large");
+    const folders=sortCatalogItems("folders",state.folders||[],f=>f.name),mode=normalizeViewMode(state.viewModes?.folders||"large");
     const body=folders.length?'<div class="'+catalogModeClass("folders",mode)+'">'+folders.map(folderCard).join("")+'</div>':empty("No folders yet","Create a folder and add anything from your Localify library.");
-    $("#content").innerHTML='<div class="sectionHead"><div><h2 class="viewTitle">Folders</h2><div class="subtle">Organize albums, songs, artists and playlists into folders.</div></div><div class="sectionHeadActions">'+'<button class="primary iconOnlyCreate" id="newFolder" type="button" title="Create folder" aria-label="Create folder">'+uiIcon("plus")+'</button>'+viewModeToolbar("folders",mode)+'</div></div>'+body;
-    $("#newFolder").onclick=()=>openFolderEditor();
-    $$(".folderCard").forEach(el=>el.onclick=()=>showFolder(el.dataset.folderId));
+    $("#content").innerHTML='<div class="sectionHead"><div><h2 class="viewTitle">Folders</h2><div class="subtle">Organize albums, songs, artists and playlists into folders.</div></div><div class="sectionHeadActions">'+catalogSortButton("folders")+'<button class="primary iconOnlyCreate" id="newFolder" type="button" title="Create folder" aria-label="Create folder">'+uiIcon("plus")+'</button>'+viewModeToolbar("folders",mode)+'</div></div>'+body;
+    $("#newFolder").onclick=()=>openFolderEditor();$$(".folderCard").forEach(el=>el.onclick=()=>showFolder(el.dataset.folderId));
   }
-
-
   function bindDragOrder(root,selector,orderedIds,onReorder){
     if(!root||!orderedIds?.length)return;
     let draggedId=null;
@@ -4055,7 +4043,7 @@ function editLocalProfile(){
       return new TextDecoder("utf-8").decode(data).replace(/\0+$/,"").trim();
     }catch{return ""}
   }
-  function metadataList(v){return String(v||"").split(/[;,|\/\u0000]+/).map(x=>x.trim()).filter(Boolean)}
+  function metadataList(v){return String(v||"").split(/[;,|]/).map(x=>x.trim()).filter(Boolean)}
   function parseId3v2(bytes){
     if(bytes.length<10||bytes[0]!==73||bytes[1]!==68||bytes[2]!==51)return {};
     const version=bytes[3],flags=bytes[5],size=((bytes[6]&127)<<21)|((bytes[7]&127)<<14)|((bytes[8]&127)<<7)|(bytes[9]&127);
@@ -4336,14 +4324,14 @@ function editLocalProfile(){
     $$(".artistPickerWrap").forEach(wrap=>{
       const btn=wrap.querySelector(".artistSelectButton"),menu=wrap.querySelector(".artistPickerMenu");if(!btn||!menu)return;
       btn.onclick=e=>{e.preventDefault();e.stopPropagation();$$(".artistPickerWrap.open").forEach(x=>{if(x!==wrap){x.classList.remove("open");x.querySelector(".artistSelectButton")?.setAttribute("aria-expanded","false")}});const open=!wrap.classList.contains("open");wrap.classList.toggle("open",open);btn.setAttribute("aria-expanded",String(open));if(open)setTimeout(()=>wrap.scrollIntoView({block:"nearest",inline:"nearest"}),0)};
-      bindPickerSearch(wrap);
-      wrap.querySelectorAll('input[type="checkbox"]').forEach(input=>input.addEventListener("change",()=>{
+      $$('input[type="checkbox"]',wrap).forEach(input=>input.addEventListener("change",()=>{
         let order=getArtistPickerOrder(wrap);
         if(input.value==="__none__"&&input.checked){wrap.querySelectorAll('input[type="checkbox"]').forEach(x=>{if(x!==input)x.checked=false});order=[]}
         else if(input.value!=="__none__"&&input.checked){const none=wrap.querySelector('input[value="__none__"]');if(none)none.checked=false;if(!order.includes(input.value))order.push(input.value)}
         else if(input.value!=="__none__"&&!input.checked){order=order.filter(id=>id!==input.value);if(!order.length){const none=wrap.querySelector('input[value="__none__"]');if(none)none.checked=true}}
         wrap.dataset.artistOrder=JSON.stringify(order);syncArtistPickerSummary(wrap);
       }));
+      bindPickerSearch(wrap);
       syncArtistPickerSummary(wrap);
     });
   }
@@ -4384,7 +4372,7 @@ function editLocalProfile(){
     const albumPicker=$("#songAlbumPicker"),albumButton=albumPicker?.querySelector(".artistSelectButton");
     if(albumPicker&&albumButton){
       bindPickerSearch(albumPicker);
-      albumButton.onclick=e=>{e.preventDefault();e.stopPropagation();$$(".artistPickerWrap.open").forEach(x=>{if(x!==albumPicker){x.classList.remove("open");x.querySelector(".artistSelectButton")?.setAttribute("aria-expanded","false")}});const open=!albumPicker.classList.contains("open");albumPicker.classList.toggle("open",open);albumButton.setAttribute("aria-expanded",String(open));if(open){const q=albumPicker.querySelector(".pickerSearch");if(q){q.value="";q.dispatchEvent(new Event("input"))}setTimeout(()=>albumPicker.scrollIntoView({block:"nearest"}),0)}};
+      albumButton.onclick=e=>{e.preventDefault();e.stopPropagation();$(".artistPickerWrap.open").forEach(x=>{if(x!==albumPicker){x.classList.remove("open");x.querySelector(".artistSelectButton")?.setAttribute("aria-expanded","false")}});const open=!albumPicker.classList.contains("open");albumPicker.classList.toggle("open",open);albumButton.setAttribute("aria-expanded",String(open));if(open){const q=albumPicker.querySelector(".pickerSearch");if(q){q.value="";q.dispatchEvent(new Event("input"))}setTimeout(()=>albumPicker.scrollIntoView({block:"nearest"}),0)}};
       albumPicker.querySelectorAll("[data-album-value]").forEach(option=>option.addEventListener("click",()=>{
         const value=option.dataset.albumValue||"";$("#songAlbum").value=value;albumPicker.dataset.albumId=value;
         albumPicker.querySelector(".artistSelectSummary").textContent=value?(()=>{const a=albumById(value);return a?a.title+" — "+(artistNamesForAlbum(a).join(", ")||NONE_LABEL):"None"})():"None";
@@ -4461,11 +4449,11 @@ function editLocalProfile(){
 
   async function bulkEdit(tracks){
     if(!tracks.length)return;
-    const m=setModal(`<div class="modalHead"><h2>Edit ${tracks.length} songs</h2><button class="circle iconOnly" id="closeModal" title="Close" aria-label="Close">${uiIcon("close")}</button></div><div class="help">Editing ${tracks.length} selected songs. Turn on a field to apply it; fields left off stay unchanged. Choosing artwork automatically enables artwork replacement.</div><div class="formGrid" style="margin-top:16px"><div class="field full"><label class="bulkFieldToggle"><input id="applyArtist" type="checkbox"><span class="bulkToggleDot">${uiIcon("check")}</span><span>Set artists</span></label>${artistPickerHtml("bulkArtists",[])} </div><div class="field full"><label class="bulkFieldToggle"><input id="applyAlbum" type="checkbox"><span class="bulkToggleDot">${uiIcon("check")}</span><span>Set album</span></label><select id="bulkAlbum"><option value="">None</option>${albumOptions()}</select></div><div class="field full"><label class="bulkFieldToggle"><input id="applyAlbumArtist" type="checkbox"><span class="bulkToggleDot">${uiIcon("check")}</span><span>Set album artists</span></label>${artistPickerHtml("bulkAlbumArtists",[])}</div><div class="field"><label class="bulkFieldToggle"><input id="applyGenre" type="checkbox"><span class="bulkToggleDot">${uiIcon("check")}</span><span>Set genre</span></label><input id="bulkGenre"></div><div class="field"><label class="bulkFieldToggle"><input id="applyYear" type="checkbox"><span class="bulkToggleDot">${uiIcon("check")}</span><span>Set year</span></label><input id="bulkYear"></div><div class="field"><label class="bulkFieldToggle"><input id="applyExplicit" type="checkbox"><span class="bulkToggleDot">${uiIcon("check")}</span><span>Explicit</span></label><select id="bulkExplicit">${yesNoOptions("keep")}</select></div><div class="field full"><label class="bulkFieldToggle"><input id="applyCover" type="checkbox"><span class="bulkToggleDot">${uiIcon("check")}</span><span>Apply same artwork</span></label><div><button class="secondary" id="bulkCoverBtn">Choose artwork</button><span class="help" id="bulkCoverState" style="margin-left:8px">No artwork selected</span></div></div></div><div class="modalFoot"><button class="secondary" id="bulkCancel">Cancel</button><button class="primary" id="bulkSave">Apply changes</button></div>`,{large:true});
-    bindModalDirty();let cover=null;$("#closeModal").onclick=()=>closeModal();$("#bulkCancel").onclick=()=>closeModal();$("#bulkCoverBtn").onclick=()=>imagePicker(null,d=>{cover=d;$("#bulkCoverState").textContent=d?"Artwork selected":"No artwork selected";if(d)$("#applyCover").checked=true;markDirty()});
+    const m=setModal(`<div class="modalHead"><h2>Edit ${tracks.length} songs</h2><button class="circle iconOnly" id="closeModal" title="Close" aria-label="Close">${uiIcon("close")}</button></div><div class="help">Editing ${tracks.length} selected songs. Turn on a field to apply it; fields left off stay unchanged. Choosing artwork automatically enables artwork replacement.</div><div class="formGrid" style="margin-top:16px"><div class="field full"><div class="bulkArtistControls"><label class="bulkFieldToggle"><input id="applyArtist" type="checkbox"><span class="bulkToggleDot">${uiIcon("check")}</span><span>Set artists</span></label><label class="bulkFieldToggle"><input id="addArtists" type="checkbox"><span class="bulkToggleDot">${uiIcon("check")}</span><span>Add artists</span></label></div>${artistPickerHtml("bulkArtists",[])}</div><div class="field full"><label class="bulkFieldToggle"><input id="applyAlbum" type="checkbox"><span class="bulkToggleDot">${uiIcon("check")}</span><span>Set album</span></label><select id="bulkAlbum"><option value="">None</option>${albumOptions()}</select></div><div class="field full"><label class="bulkFieldToggle"><input id="applyAlbumArtist" type="checkbox"><span class="bulkToggleDot">${uiIcon("check")}</span><span>Set album artists</span></label>${artistPickerHtml("bulkAlbumArtists",[])}</div><div class="field"><label class="bulkFieldToggle"><input id="applyGenre" type="checkbox"><span class="bulkToggleDot">${uiIcon("check")}</span><span>Set genre</span></label><input id="bulkGenre"></div><div class="field"><label class="bulkFieldToggle"><input id="applyYear" type="checkbox"><span class="bulkToggleDot">${uiIcon("check")}</span><span>Set year</span></label><input id="bulkYear"></div><div class="field"><label class="bulkFieldToggle"><input id="applyExplicit" type="checkbox"><span class="bulkToggleDot">${uiIcon("check")}</span><span>Explicit</span></label><select id="bulkExplicit">${yesNoOptions("keep")}</select></div><div class="field full"><label class="bulkFieldToggle"><input id="applyCover" type="checkbox"><span class="bulkToggleDot">${uiIcon("check")}</span><span>Apply same artwork</span></label><div><button class="secondary" id="bulkCoverBtn">Choose artwork</button><span class="help" id="bulkCoverState" style="margin-left:8px">No artwork selected</span></div></div></div><div class="modalFoot"><button class="secondary" id="bulkCancel">Cancel</button><button class="primary" id="bulkSave">Apply changes</button></div>`,{large:true});
+    bindModalDirty();let cover=null;const setArtistMode=$("#applyArtist"),addArtistMode=$("#addArtists");setArtistMode.addEventListener("change",()=>{if(setArtistMode.checked)addArtistMode.checked=false;markDirty()});addArtistMode.addEventListener("change",()=>{if(addArtistMode.checked)setArtistMode.checked=false;markDirty()});$("#closeModal").onclick=()=>closeModal();$("#bulkCancel").onclick=()=>closeModal();$("#bulkCoverBtn").onclick=()=>imagePicker(null,d=>{cover=d;$("#bulkCoverState").textContent=d?"Artwork selected":"No artwork selected";if(d)$("#applyCover").checked=true;markDirty()});
     $("#bulkSave").onclick=async()=>{
-      const bulkArtistIds=$("#applyArtist").checked?readArtistPicker("bulkArtists"):null;const bulkAlbumArtistIds=$("#applyAlbumArtist").checked?readArtistPicker("bulkAlbumArtists"):null;
-      for(const t of tracks){const applyAlbum=$("#applyAlbum").checked;const album=applyAlbum?albumById($("#bulkAlbum").value):null;if(bulkArtistIds){applyArtistIds(t,bulkArtistIds);t.artist=namesOfIds(bulkArtistIds).join(", ")||NONE_LABEL}if(applyAlbum){t.albumId=album?.id||null;t.album=album?.title||NONE_LABEL;if(album&&!t.cover&&album.cover)t.cover=album.cover;applyAlbumArtistIds(t,album?artistIdsForAlbum(album):[]);t.albumArtist=namesOfIds(t.albumArtistIds).join(", ")||NONE_LABEL;if(album&&!artistIdsForTrack(t).length){applyArtistIds(t,artistIdsForAlbum(album));t.artist=namesOfIds(artistIdsForTrack(t)).join(", ")||NONE_LABEL}}if(bulkAlbumArtistIds){applyAlbumArtistIds(t,bulkAlbumArtistIds);t.albumArtist=namesOfIds(bulkAlbumArtistIds).join(", ")||NONE_LABEL}if($("#applyGenre").checked)t.genre=$("#bulkGenre").value;if($("#applyYear").checked)t.year=$("#bulkYear").value;if($("#applyExplicit").checked){const v=$("#bulkExplicit").value;if(v==="yes")t.explicit=true;if(v==="no")t.explicit=false}if($("#applyCover").checked&&cover){t.cover=cover;t.coverOverride=true}}
+      const selectedArtistIds=(setArtistMode.checked||addArtistMode.checked)?readArtistPicker("bulkArtists"):null;const bulkArtistIds=setArtistMode.checked?selectedArtistIds:null;const addArtistIds=addArtistMode.checked?selectedArtistIds:null;const bulkAlbumArtistIds=$("#applyAlbumArtist").checked?readArtistPicker("bulkAlbumArtists"):null;
+      for(const t of tracks){const applyAlbum=$("#applyAlbum").checked;const album=applyAlbum?albumById($("#bulkAlbum").value):null;if(bulkArtistIds){applyArtistIds(t,bulkArtistIds);t.artist=namesOfIds(bulkArtistIds).join(", ")||NONE_LABEL}if(addArtistIds?.length){const existing=artistIdsForTrack(t);const legacy=artistNamesForTrack(t).filter(n=>n&&n!==NONE_LABEL).map(n=>state.artists.find(a=>artistDisplayName(a).toLocaleLowerCase()===String(n).toLocaleLowerCase())?.id).filter(Boolean);const merged=[...new Set([...existing,...legacy,...addArtistIds])];applyArtistIds(t,merged);t.artist=namesOfIds(merged).join(", ")||NONE_LABEL}if(applyAlbum){t.albumId=album?.id||null;t.album=album?.title||NONE_LABEL;if(album&&!t.cover&&album.cover)t.cover=album.cover;applyAlbumArtistIds(t,album?artistIdsForAlbum(album):[]);t.albumArtist=namesOfIds(t.albumArtistIds).join(", ")||NONE_LABEL;if(album&&!artistIdsForTrack(t).length){applyArtistIds(t,artistIdsForAlbum(album));t.artist=namesOfIds(artistIdsForTrack(t)).join(", ")||NONE_LABEL}}if(bulkAlbumArtistIds){applyAlbumArtistIds(t,bulkAlbumArtistIds);t.albumArtist=namesOfIds(bulkAlbumArtistIds).join(", ")||NONE_LABEL}if($("#applyGenre").checked)t.genre=$("#bulkGenre").value;if($("#applyYear").checked)t.year=$("#bulkYear").value;if($("#applyExplicit").checked){const v=$("#bulkExplicit").value;if(v==="yes")t.explicit=true;if(v==="no")t.explicit=false}if($("#applyCover").checked&&cover){t.cover=cover;t.coverOverride=true}}
       await save();state.selected=[];closeModal(true);renderCurrentViewWithoutScroll();toast("Bulk changes applied.");
     };
   }
