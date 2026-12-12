@@ -149,7 +149,7 @@
     .art .fallback{width:100%;height:100%;display:grid;place-items:center;font-size:44px;color:#58616f;background:
       radial-gradient(circle at 30% 30%,#343c47,transparent 45%),
       radial-gradient(circle at 75% 70%,#1b222c,transparent 48%),#20242a}
-    .playOverlay{position:absolute;right:9px;height:45px;border-radius:50%;background:var(--accent);color:#10140c;display:grid;place-items:center;opacity:0;transform:translateY(4px);transition:.16s;font-size:17px;font-weight:1000;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+    .playOverlay{position:absolute;right:9px;width:36px;height:36px;border-radius:50%;background:var(--accent);color:#10140c;display:grid;place-items:center;opacity:0;transform:translateY(13px);transition:.16s;font-size:15px;font-weight:1000;box-shadow:0 10px 24px rgba(0,0,0,.35)}
     .card:hover .playOverlay{opacity:1;transform:translateY(0)}
     .cardTitle{font-weight:900;margin:10px 2px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .cardSub{font-size:12px;color:#7e8794;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -901,7 +901,7 @@ main{min-width:0;min-height:0}
 </style>
 <style id="localify-colour-themes">
 :root{--theme-transition:background-color .45s ease,border-color .4s ease,color .3s ease,box-shadow .4s ease}
-html,body,#app,#main,#content,.sidebar,.player,.nowSidebar,.profileMenu,.settingsSection,.card,.folderCard,.quickCard,.heroCard,.presetHero,.tableWrap,.modal,.lrcInline,.lrcLine,.themeChoice,button,.pill,.search input{transition:background-color .42s ease,border-color .38s ease,color .28s ease,box-shadow .42s ease,filter .35s ease}
+html,body,#app,#main,#content,.sidebar,.player,.nowSidebar,.profileMenu,.settingsSection,.card,.folderCard,.quickCard,.heroCard,.presetHero,.tableWrap,.modal,.lrcInline,.lrcLine,.themeChoice,button,.pill,.search input{transition:background-color .65s ease,background-image .65s ease,border-color .55s ease,color .45s ease,box-shadow .55s ease,filter .5s ease}
 body.theme-gradient{background-image:radial-gradient(ellipse at 8% 0%,var(--theme-glow-a),transparent 42%),radial-gradient(ellipse at 92% 100%,var(--theme-glow-b),transparent 44%)}
 body.theme-gradient .sidebar{background:linear-gradient(180deg,var(--theme-sidebar),var(--panel))!important}
 body.theme-gradient .player{background:linear-gradient(100deg,var(--panel),var(--panel2),var(--panel))!important}
@@ -1159,6 +1159,7 @@ button.circle{
     {id:"green",name:"Green",desc:"greeny dark",a:"#69aa91",b:"#3c705f",c:"#3c705f",bg:"#09130f",panel:"#111d18",panel2:"#182820",panel3:"#22362c",sidebar:"#0c1712",border:"#2d493b",hover:"#1c3025",swatch:"linear-gradient(120deg,#69aa91,#3c705f)"},
     {id:"pink",name:"Pink",desc:"is it pink? No more lile violet",a:"#c17f9d",b:"#79506d",c:"#79506d",bg:"#160e16",panel:"#211622",panel2:"#2b1c2d",panel3:"#38243a",sidebar:"#1a111b",border:"#493149",hover:"#342238",swatch:"linear-gradient(120deg,#c17f9d,#79506d)"},
     {id:"red",name:"Red",desc:"It was red now its like brown",a:"#c87979",b:"#79464e",c:"#79464e",bg:"#170d10",panel:"#221518",panel2:"#2e1c20",panel3:"#3b252a",sidebar:"#1b1013",border:"#4d3036",hover:"#362126",swatch:"linear-gradient(120deg,#c87979,#79464e)"},
+    {id:"christmas",name:"Christmas",desc:"Christmas green with red accents",a:"#d93445",b:"#a51f32",c:"#a51f32",bg:"#06180e",panel:"#0b2113",panel2:"#10301b",panel3:"#174326",sidebar:"#081b10",border:"#285b38",hover:"#1b4729",swatch:"linear-gradient(120deg,#0b4b28,#d93445)"},
     {id:"orange",name:"Orange",desc:"Very bright orange",a:"#ff7800",b:"#ff4d00",c:"#ff4d00",bg:"#170b04",panel:"#241006",panel2:"#321507",panel3:"#431c08",sidebar:"#1c0d04",border:"#65300d",hover:"#3a1908",swatch:"linear-gradient(120deg,#ff7800,#ff4d00)"},
     {id:"crimson",name:"Crimson",desc:"Crimson red cool",a:"#f43f5e",b:"#be123c",c:"#be123c",bg:"#17070d",panel:"#230b13",panel2:"#310e1b",panel3:"#421326",sidebar:"#1b0911",border:"#5b1d30",hover:"#38101f",swatch:"linear-gradient(120deg,#f43f5e,#be123c)"},
     {id:"gold",name:"Gold",desc:"golden richy boy",a:"#fbbf24",b:"#d97706",c:"#d97706",bg:"#171105",panel:"#241a08",panel2:"#33240b",panel3:"#45300e",sidebar:"#1c1507",border:"#5d4315",hover:"#392b0d",swatch:"linear-gradient(120deg,#fbbf24,#d97706)"},
@@ -1228,6 +1229,7 @@ button.circle{
   function trackById(id){return __ensureLocalifyLookup().tracks.get(id)}
   function artistById(id){return __ensureLocalifyLookup().artists.get(id)}
   function albumById(id){return __ensureLocalifyLookup().albums.get(id)}
+  function editorAlbumById(id){if(id===null||id===undefined||id==="")return null;const map=__ensureLocalifyLookup().albums;return map.get(id)||map.get(String(id))||[...map.values()].find(a=>String(a.id)===String(id))||null}
   function playlistById(id){const map=__ensureLocalifyLookup().playlists;return map.get(id)||map.get(String(id))||[...map.values()].find(p=>String(p.id)===String(id))||null}
   let __localifyDerived=null;
   function __prepareLocalifyDerived(){
@@ -4256,7 +4258,7 @@ function editLocalProfile(){
     </div>`;
   }
   function albumPickerHtml(selectedId=""){
-    const list=albumList(),selected=albumById(selectedId);
+    const list=albumList(),selected=editorAlbumById(selectedId);
     return `<div class="artistPickerWrap albumPickerWrap" id="songAlbumPicker" data-album-id="${esc(selectedId||"")}">
       <button type="button" class="artistSelectButton" aria-haspopup="listbox" aria-expanded="false"><span class="artistSelectSummary">${esc(selected?selected.title+" — "+(artistNamesForAlbum(selected).join(", ")||NONE_LABEL):"None")}</span><span class="artistSelectChevron">${uiIcon("chevron")}</span></button>
       <div class="artistPickerMenu" role="listbox" aria-label="Select album">
@@ -4344,7 +4346,7 @@ function editLocalProfile(){
     bindModalDirty();bindTrackEditorEvents(m,t.id);
   }
   function trackFormHtml(t){
-    const currentAlbum=albumById(t.albumId);const currentArtist=artistById(firstArtistId(t));const cover=trackArtworkSource(t)||currentAlbum?.cover||artistIdsForTrack(t).map(id=>artistById(id)?.image).find(Boolean);
+    const currentAlbum=editorAlbumById(t.albumId);const currentArtist=artistById(firstArtistId(t));const cover=trackArtworkSource(t)||currentAlbum?.cover||artistIdsForTrack(t).map(id=>artistById(id)?.image).find(Boolean);
     return `<div class="modalHead"><h2>Edit song</h2><button class="circle iconOnly" id="closeModal" title="Close" aria-label="Close">${uiIcon("close")}</button></div>
       <div class="coverEdit">${cover?`<img id="editCover" src="${cover}" alt="">`:`<div id="editCover" class="nowFallback" style="width:92px;height:92px;border-radius:12px">${uiIcon("music")}</div>`}<div><button class="secondary" id="songCoverBtn">Choose artwork</button><div class="help" style="margin-top:6px">Artwork can differ from the album artwork.</div></div></div>
       <div class="formGrid" style="margin-top:16px">
@@ -4360,7 +4362,7 @@ function editLocalProfile(){
       </div><div class="modalFoot"><button class="secondary" id="cancelEdit">Cancel</button><button class="primary" id="saveEdit">Save changes</button></div>`;
   }
   function bindTrackEditorEvents(m,id){
-    const t=trackById(id);let newCover=t.coverOverride?t.cover:(albumById(t.albumId)?.cover||t.cover||artistIdsForTrack(t).map(id=>artistById(id)?.image).find(Boolean));let coverWasChosen=false;
+    const t=trackById(id);let newCover=t.coverOverride?t.cover:(editorAlbumById(t.albumId)?.cover||t.cover||artistIdsForTrack(t).map(id=>artistById(id)?.image).find(Boolean));let coverWasChosen=false;
     const updateSongCoverPreview=()=>{const el=$("#editCover");if(!el)return;if(newCover)el.outerHTML=`<img id="editCover" src="${esc(newCover)}" alt="" style="width:92px;height:92px;object-fit:cover;border-radius:12px">`;else el.outerHTML=`<div id="editCover" class="nowFallback" style="width:92px;height:92px;border-radius:12px">${uiIcon("music")}</div>`};
     $("#closeModal").onclick=()=>closeModal();$("#cancelEdit").onclick=()=>closeModal();
     $("#songCoverBtn").onclick=()=>imagePicker(newCover,d=>{newCover=d||null;coverWasChosen=true;updateSongCoverPreview();markDirty()});
@@ -4375,15 +4377,15 @@ function editLocalProfile(){
       albumButton.onclick=e=>{e.preventDefault();e.stopPropagation();$$(".artistPickerWrap.open").forEach(x=>{if(x!==albumPicker){x.classList.remove("open");x.querySelector(".artistSelectButton")?.setAttribute("aria-expanded","false")}});const open=!albumPicker.classList.contains("open");albumPicker.classList.toggle("open",open);albumButton.setAttribute("aria-expanded",String(open));if(open){const q=albumPicker.querySelector(".pickerSearch");if(q){q.value="";q.dispatchEvent(new Event("input"))}setTimeout(()=>albumPicker.scrollIntoView({block:"nearest"}),0)}};
       albumPicker.querySelectorAll("[data-album-value]").forEach(option=>option.addEventListener("click",()=>{
         const value=option.dataset.albumValue||"";$("#songAlbum").value=value;albumPicker.dataset.albumId=value;
-        albumPicker.querySelector(".artistSelectSummary").textContent=value?(()=>{const a=albumById(value);return a?a.title+" — "+(artistNamesForAlbum(a).join(", ")||NONE_LABEL):"None"})():"None";
+        albumPicker.querySelector(".artistSelectSummary").textContent=value?(()=>{const a=editorAlbumById(value);return a?a.title+" — "+(artistNamesForAlbum(a).join(", ")||NONE_LABEL):"None"})():"None";
         albumPicker.querySelectorAll(".albumChoiceMark").forEach(mark=>mark.textContent="");option.querySelector(".albumChoiceMark").textContent="✓";
         albumPicker.classList.remove("open");albumButton.setAttribute("aria-expanded","false");$("#songAlbum").dispatchEvent(new Event("change"));
       }));
     }
-    $("#songAlbum").onchange=()=>{const a=albumById($("#songAlbum").value);if(a){const ids=artistIdsForAlbum(a);setArtistPickerSelection("songArtists",ids);if(!coverWasChosen&&!t.coverOverride){const artistCover=ids.map(id=>artistById(id)?.image).find(Boolean);newCover=a.cover||artistCover||null;updateSongCoverPreview()}}};
+    $("#songAlbum").onchange=()=>{const a=editorAlbumById($("#songAlbum").value);if(a){const ids=artistIdsForAlbum(a);setArtistPickerSelection("songArtists",ids);if(!coverWasChosen&&!t.coverOverride){const artistCover=ids.map(id=>artistById(id)?.image).find(Boolean);newCover=a.cover||artistCover||null;updateSongCoverPreview()}}};
     $("#saveEdit").onclick=async()=>{
-      const artistIds=readArtistPicker("songArtists"),album=albumById($("#songAlbum").value);
-      const albumChanged=t.albumId!==(album?.id||null);
+      const artistIds=readArtistPicker("songArtists"),album=editorAlbumById($("#songAlbum").value);
+      const albumChanged=String(t.albumId??"")!==String(album?.id??"");
       t.title=$("#songTitle").value.trim()||t.title;applyArtistIds(t,artistIds);t.artist=namesOfIds(artistIds).join(", ")||NONE_LABEL;t.discordCoverUrl=String($("#songDiscordCover")?.value||"").trim();t.albumId=album?.id||null;t.album=album?.title||NONE_LABEL;applyAlbumArtistIds(t,album?artistIdsForAlbum(album):[]);t.albumArtist=namesOfIds(t.albumArtistIds).join(", ")||NONE_LABEL;t.year=$("#songYear").value;t.genre=$("#songGenre").value;t.track=$("#songTrack").value||null;t.disc=$("#songDisc").value||null;t.explicit=$("#songExplicit").checked;t.lyrics=$("#songLyrics").value;
       if(coverWasChosen){t.cover=newCover;t.coverOverride=!!newCover}
       else if(!t.coverOverride&&(album?.cover||albumChanged))t.cover=album?.cover||null;
