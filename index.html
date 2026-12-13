@@ -2165,11 +2165,11 @@ button.circle{
     if(state.searchFilter==="songs"||state.searchFilter==="all")bindTrackTable();
     bindAlbumCards();
     // Bind every artist result card; $() only returns the first matching element.
-    $(".artist-open").forEach(card=>card.addEventListener("click",ev=>{
+    $$(".artist-open").forEach(card=>card.addEventListener("click",ev=>{
       if(ev.target.closest(".artist-select-box"))return;
       showArtist(card.dataset.id);
     }));
-    $(".artist-select-box input").forEach(input=>{
+    $$(".artist-select-box input").forEach(input=>{
       input.addEventListener("click",ev=>ev.stopPropagation());
       input.addEventListener("change",()=>{
         state.selectedArtists=state.selectedArtists||[];
