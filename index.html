@@ -2164,7 +2164,21 @@ button.circle{
     $$('[data-search-filter]').forEach(b=>b.onclick=()=>{state.searchFilter=b.dataset.searchFilter;renderSearch()});
     if(state.searchFilter==="songs"||state.searchFilter==="all")bindTrackTable();
     bindAlbumCards();
-    $(".artist-open").forEach(e=>e.onclick=()=>showArtist(e.dataset.id));
+    // Bind every artist result card; $() only returns the first matching element.
+    $(".artist-open").forEach(card=>card.addEventListener("click",ev=>{
+      if(ev.target.closest(".artist-select-box"))return;
+      showArtist(card.dataset.id);
+    }));
+    $(".artist-select-box input").forEach(input=>{
+      input.addEventListener("click",ev=>ev.stopPropagation());
+      input.addEventListener("change",()=>{
+        state.selectedArtists=state.selectedArtists||[];
+        const id=input.dataset.artistSelect;
+        if(input.checked){if(!state.selectedArtists.includes(id))state.selectedArtists.push(id)}
+        else state.selectedArtists=state.selectedArtists.filter(x=>x!==id);
+        renderSearch();
+      });
+    });
   }
   function searchResultsHtml(ft,fa,fr){
     const sections=[];
